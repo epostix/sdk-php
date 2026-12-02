@@ -11,10 +11,13 @@ final readonly class Email
     public function __construct(
         public \DateTimeImmutable $created_at,
         public string $id,
+        public bool $pre_rendered,
+        public string $purpose,
         public string $status,
         public \DateTimeImmutable $updated_at,
         public ?string $batch_id = null,
         public ?array $bcc = null,
+        public ?\Epostix\Generated\EmailCancellationObject $cancellation = null,
         public ?array $cc = null,
         public ?int $click_count = null,
         public ?int $delivery_time_ms = null,
@@ -48,6 +51,8 @@ final readonly class Email
 
         $wire['created_at'] = \Epostix\Wire::encodeDateTime($this->created_at);
         $wire['id'] = $this->id;
+        $wire['pre_rendered'] = $this->pre_rendered;
+        $wire['purpose'] = $this->purpose;
         $wire['status'] = $this->status;
         $wire['updated_at'] = \Epostix\Wire::encodeDateTime($this->updated_at);
         if ($this->batch_id !== null) {
@@ -56,6 +61,10 @@ final readonly class Email
 
         if ($this->bcc !== null) {
             $wire['bcc'] = array_values($this->bcc);
+        }
+
+        if ($this->cancellation !== null) {
+            $wire['cancellation'] = \Epostix\Wire::object($this->cancellation->toWire());
         }
 
         if ($this->cc !== null) {
@@ -158,10 +167,13 @@ final readonly class Email
         $known = [
             'created_at',
             'id',
+            'pre_rendered',
+            'purpose',
             'status',
             'updated_at',
             'batch_id',
             'bcc',
+            'cancellation',
             'cc',
             'click_count',
             'delivery_time_ms',
@@ -197,10 +209,13 @@ final readonly class Email
         return new self(
             created_at: \Epostix\Wire::decodeDateTime(($wire['created_at'] ?? '')),
             id: \Epostix\Wire::asString(($wire['id'] ?? '')),
+            pre_rendered: \Epostix\Wire::asBool(($wire['pre_rendered'] ?? false)),
+            purpose: \Epostix\Wire::asString(($wire['purpose'] ?? '')),
             status: \Epostix\Wire::asString(($wire['status'] ?? '')),
             updated_at: \Epostix\Wire::decodeDateTime(($wire['updated_at'] ?? '')),
             batch_id: array_key_exists('batch_id', $wire) && $wire['batch_id'] !== null ? \Epostix\Wire::asString($wire['batch_id']) : null,
             bcc: array_key_exists('bcc', $wire) && $wire['bcc'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['bcc'])) : null,
+            cancellation: array_key_exists('cancellation', $wire) && $wire['cancellation'] !== null ? \Epostix\Generated\EmailCancellationObject::fromWire(\Epostix\Wire::asArray($wire['cancellation'])) : null,
             cc: array_key_exists('cc', $wire) && $wire['cc'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['cc'])) : null,
             click_count: array_key_exists('click_count', $wire) && $wire['click_count'] !== null ? \Epostix\Wire::asInt($wire['click_count']) : null,
             delivery_time_ms: array_key_exists('delivery_time_ms', $wire) && $wire['delivery_time_ms'] !== null ? \Epostix\Wire::asInt($wire['delivery_time_ms']) : null,

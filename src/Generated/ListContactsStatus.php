@@ -11,11 +11,13 @@ final class ListContactsStatus
     public const SUBSCRIBED = 'subscribed';
     public const UNSUBSCRIBED = 'unsubscribed';
     public const CLEANED = 'cleaned';
+    public const BOUNCED = 'bounced';
 
     public const VALUES = [
         'subscribed',
         'unsubscribed',
         'cleaned',
+        'bounced',
     ];
 
     public static function isKnown(string $value): bool

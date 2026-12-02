@@ -12,7 +12,13 @@ final readonly class Suppression
         public \DateTimeImmutable $created_at,
         public string $email,
         public string $id,
+        public \Epostix\Generated\SuppressionOriginObject $origin,
         public string $reason,
+        public string $scope,
+        public \Epostix\Generated\SuppressionSourceObject $source,
+        public \DateTimeImmutable $suppressed_until,
+        public bool $temporary,
+        public \DateTimeImmutable $updated_at,
         public array $unknownFields = [],
         public ?\Epostix\ResponseMetadata $responseMetadata = null,
     ) {}
@@ -24,7 +30,13 @@ final readonly class Suppression
         $wire['created_at'] = \Epostix\Wire::encodeDateTime($this->created_at);
         $wire['email'] = $this->email;
         $wire['id'] = $this->id;
+        $wire['origin'] = \Epostix\Wire::object($this->origin->toWire());
         $wire['reason'] = $this->reason;
+        $wire['scope'] = $this->scope;
+        $wire['source'] = \Epostix\Wire::object($this->source->toWire());
+        $wire['suppressed_until'] = \Epostix\Wire::encodeDateTime($this->suppressed_until);
+        $wire['temporary'] = $this->temporary;
+        $wire['updated_at'] = \Epostix\Wire::encodeDateTime($this->updated_at);
         return $wire;
     }
 
@@ -34,7 +46,13 @@ final readonly class Suppression
             'created_at',
             'email',
             'id',
+            'origin',
             'reason',
+            'scope',
+            'source',
+            'suppressed_until',
+            'temporary',
+            'updated_at',
         ];
         $unknown = [];
 
@@ -48,7 +66,13 @@ final readonly class Suppression
             created_at: \Epostix\Wire::decodeDateTime(($wire['created_at'] ?? '')),
             email: \Epostix\Wire::asString(($wire['email'] ?? '')),
             id: \Epostix\Wire::asString(($wire['id'] ?? '')),
+            origin: \Epostix\Generated\SuppressionOriginObject::fromWire(\Epostix\Wire::asArray(($wire['origin'] ?? []))),
             reason: \Epostix\Wire::asString(($wire['reason'] ?? '')),
+            scope: \Epostix\Wire::asString(($wire['scope'] ?? '')),
+            source: \Epostix\Generated\SuppressionSourceObject::fromWire(\Epostix\Wire::asArray(($wire['source'] ?? []))),
+            suppressed_until: \Epostix\Wire::decodeDateTime(($wire['suppressed_until'] ?? '')),
+            temporary: \Epostix\Wire::asBool(($wire['temporary'] ?? false)),
+            updated_at: \Epostix\Wire::decodeDateTime(($wire['updated_at'] ?? '')),
             unknownFields: $unknown,
             responseMetadata: $responseMetadata,
         );

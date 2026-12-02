@@ -19,8 +19,10 @@ final class WebhookEventType
     public const EMAIL_CANCELLED = 'email.cancelled';
     public const EMAIL_RECEIVED = 'email.received';
     public const EMAIL_RETURN_PATH_REPLY = 'email.return_path_reply';
+    public const EMAIL_ADDRESS_CHANGED = 'email.address_changed';
     public const DOMAIN_VERIFIED = 'domain.verified';
     public const DOMAIN_VERIFICATION_FAILED = 'domain.verification_failed';
+    public const DOMAIN_RECORDS_DRIFTED = 'domain.records_drifted';
     public const TRACKING_DOMAIN_VERIFIED = 'tracking_domain.verified';
     public const TRACKING_DOMAIN_VERIFICATION_FAILED = 'tracking_domain.verification_failed';
     public const CAMPAIGN_STARTED = 'campaign.started';
@@ -31,6 +33,7 @@ final class WebhookEventType
     public const CAMPAIGN_AUTO_PAUSED = 'campaign.auto_paused';
     public const CONTACT_STATUS_CHANGED = 'contact.status_changed';
     public const CONTACT_IMPORT_COMPLETED = 'contact.import_completed';
+    public const CONTACT_FIELDS_CHANGED = 'contact.fields_changed';
     public const SUPPRESSION_CREATED = 'suppression.created';
     public const SUPPRESSION_REMOVED = 'suppression.removed';
 
@@ -46,8 +49,10 @@ final class WebhookEventType
         'email.cancelled',
         'email.received',
         'email.return_path_reply',
+        'email.address_changed',
         'domain.verified',
         'domain.verification_failed',
+        'domain.records_drifted',
         'tracking_domain.verified',
         'tracking_domain.verification_failed',
         'campaign.started',
@@ -58,6 +63,7 @@ final class WebhookEventType
         'campaign.auto_paused',
         'contact.status_changed',
         'contact.import_completed',
+        'contact.fields_changed',
         'suppression.created',
         'suppression.removed',
     ];

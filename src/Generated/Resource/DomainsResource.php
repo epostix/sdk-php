@@ -51,6 +51,19 @@ class DomainsResource
         return \Epostix\Generated\Domain::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
     }
 
+    public function getDomainSendingCapacity(string $domain_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\SendingCapacity
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('getDomainSendingCapacity'),
+            new \Epostix\ExecuteInput(
+                path: [$domain_id],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\SendingCapacity::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
     public function listDomains(?\Epostix\Generated\Params\ListDomainsParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\DomainListResponse
     {
         $result = $this->transport->execute(

@@ -10,7 +10,6 @@ final readonly class EmailCreate
 {
     public function __construct(
         public \Epostix\Mailbox|string $from,
-        public string $subject,
         public string|array $to,
         public ?bool $allow_duplicate = null,
         public ?array $attachments = null,
@@ -18,10 +17,14 @@ final readonly class EmailCreate
         public string|array|null $cc = null,
         public ?array $headers = null,
         public ?string $html = null,
+        public ?string $idempotency_key = null,
         public mixed $metadata = null,
+        public ?bool $pre_rendered = null,
         public ?\Epostix\Generated\PreflightOptions $preflight = null,
+        public ?string $purpose = null,
         public \Epostix\Mailbox|string|null $reply_to = null,
         public ?\DateTimeImmutable $scheduled_at = null,
+        public ?string $subject = null,
         public ?array $tags = null,
         public ?array $template_data = null,
         public ?string $template_id = null,
@@ -35,7 +38,6 @@ final readonly class EmailCreate
         $wire = [];
 
         $wire['from'] = \Epostix\Wire::mailbox($this->from);
-        $wire['subject'] = $this->subject;
         $wire['to'] = \Epostix\Wire::recipients($this->to);
         if ($this->allow_duplicate !== null) {
             $wire['allow_duplicate'] = $this->allow_duplicate;
@@ -61,12 +63,24 @@ final readonly class EmailCreate
             $wire['html'] = $this->html;
         }
 
+        if ($this->idempotency_key !== null) {
+            $wire['idempotency_key'] = $this->idempotency_key;
+        }
+
         if ($this->metadata !== null) {
             $wire['metadata'] = $this->metadata;
         }
 
+        if ($this->pre_rendered !== null) {
+            $wire['pre_rendered'] = $this->pre_rendered;
+        }
+
         if ($this->preflight !== null) {
             $wire['preflight'] = \Epostix\Wire::object($this->preflight->toWire());
+        }
+
+        if ($this->purpose !== null) {
+            $wire['purpose'] = $this->purpose;
         }
 
         if ($this->reply_to !== null) {
@@ -75,6 +89,10 @@ final readonly class EmailCreate
 
         if ($this->scheduled_at !== null) {
             $wire['scheduled_at'] = \Epostix\Wire::encodeDateTime($this->scheduled_at);
+        }
+
+        if ($this->subject !== null) {
+            $wire['subject'] = $this->subject;
         }
 
         if ($this->tags !== null) {
@@ -108,7 +126,6 @@ final readonly class EmailCreate
     {
         return new self(
             from: \Epostix\Mailbox::fromWire(($wire['from'] ?? '')),
-            subject: \Epostix\Wire::asString(($wire['subject'] ?? '')),
             to: \Epostix\Wire::asStringList(($wire['to'] ?? [])),
             allow_duplicate: array_key_exists('allow_duplicate', $wire) && $wire['allow_duplicate'] !== null ? \Epostix\Wire::asBool($wire['allow_duplicate']) : null,
             attachments: array_key_exists('attachments', $wire) && $wire['attachments'] !== null ? array_map(static fn ($item) => \Epostix\Attachment::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asList($wire['attachments'])) : null,
@@ -116,10 +133,14 @@ final readonly class EmailCreate
             cc: array_key_exists('cc', $wire) && $wire['cc'] !== null ? \Epostix\Wire::asStringList($wire['cc']) : null,
             headers: array_key_exists('headers', $wire) && $wire['headers'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asArray($wire['headers'])) : null,
             html: array_key_exists('html', $wire) && $wire['html'] !== null ? \Epostix\Wire::asString($wire['html']) : null,
+            idempotency_key: array_key_exists('idempotency_key', $wire) && $wire['idempotency_key'] !== null ? \Epostix\Wire::asString($wire['idempotency_key']) : null,
             metadata: array_key_exists('metadata', $wire) && $wire['metadata'] !== null ? $wire['metadata'] : null,
+            pre_rendered: array_key_exists('pre_rendered', $wire) && $wire['pre_rendered'] !== null ? \Epostix\Wire::asBool($wire['pre_rendered']) : null,
             preflight: array_key_exists('preflight', $wire) && $wire['preflight'] !== null ? \Epostix\Generated\PreflightOptions::fromWire(\Epostix\Wire::asArray($wire['preflight'])) : null,
+            purpose: array_key_exists('purpose', $wire) && $wire['purpose'] !== null ? \Epostix\Wire::asString($wire['purpose']) : null,
             reply_to: array_key_exists('reply_to', $wire) && $wire['reply_to'] !== null ? \Epostix\Mailbox::fromWire($wire['reply_to']) : null,
             scheduled_at: array_key_exists('scheduled_at', $wire) && $wire['scheduled_at'] !== null ? \Epostix\Wire::decodeDateTime($wire['scheduled_at']) : null,
+            subject: array_key_exists('subject', $wire) && $wire['subject'] !== null ? \Epostix\Wire::asString($wire['subject']) : null,
             tags: array_key_exists('tags', $wire) && $wire['tags'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['tags'])) : null,
             template_data: array_key_exists('template_data', $wire) && $wire['template_data'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asArray($wire['template_data'])) : null,
             template_id: array_key_exists('template_id', $wire) && $wire['template_id'] !== null ? \Epostix\Wire::asString($wire['template_id']) : null,

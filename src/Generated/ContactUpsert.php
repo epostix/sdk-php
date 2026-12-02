@@ -9,7 +9,13 @@ namespace Epostix\Generated;
 final readonly class ContactUpsert
 {
     public function __construct(
+        public ?array $add_tag_ids = null,
+        public ?\Epostix\Generated\CustomFieldSourceWrites $custom_field_sources = null,
+        public ?\Epostix\Generated\CustomFieldValues $custom_fields = null,
+        public ?\Epostix\Generated\CustomFieldMembership $custom_fields_add = null,
+        public ?\Epostix\Generated\CustomFieldMembership $custom_fields_remove = null,
         public ?string $name = null,
+        public ?array $remove_tag_ids = null,
         public ?array $tag_ids = null,
     ) {}
 
@@ -17,8 +23,32 @@ final readonly class ContactUpsert
     {
         $wire = [];
 
+        if ($this->add_tag_ids !== null) {
+            $wire['add_tag_ids'] = array_values($this->add_tag_ids);
+        }
+
+        if ($this->custom_field_sources !== null) {
+            $wire['custom_field_sources'] = \Epostix\Wire::object($this->custom_field_sources->toWire());
+        }
+
+        if ($this->custom_fields !== null) {
+            $wire['custom_fields'] = \Epostix\Wire::object($this->custom_fields->toWire());
+        }
+
+        if ($this->custom_fields_add !== null) {
+            $wire['custom_fields_add'] = \Epostix\Wire::object($this->custom_fields_add->toWire());
+        }
+
+        if ($this->custom_fields_remove !== null) {
+            $wire['custom_fields_remove'] = \Epostix\Wire::object($this->custom_fields_remove->toWire());
+        }
+
         if ($this->name !== null) {
             $wire['name'] = $this->name;
+        }
+
+        if ($this->remove_tag_ids !== null) {
+            $wire['remove_tag_ids'] = array_values($this->remove_tag_ids);
         }
 
         if ($this->tag_ids !== null) {
@@ -31,7 +61,13 @@ final readonly class ContactUpsert
     public static function fromWire(array $wire): self
     {
         return new self(
+            add_tag_ids: array_key_exists('add_tag_ids', $wire) && $wire['add_tag_ids'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['add_tag_ids'])) : null,
+            custom_field_sources: array_key_exists('custom_field_sources', $wire) && $wire['custom_field_sources'] !== null ? \Epostix\Generated\CustomFieldSourceWrites::fromWire(\Epostix\Wire::asArray($wire['custom_field_sources'])) : null,
+            custom_fields: array_key_exists('custom_fields', $wire) && $wire['custom_fields'] !== null ? \Epostix\Generated\CustomFieldValues::fromWire(\Epostix\Wire::asArray($wire['custom_fields'])) : null,
+            custom_fields_add: array_key_exists('custom_fields_add', $wire) && $wire['custom_fields_add'] !== null ? \Epostix\Generated\CustomFieldMembership::fromWire(\Epostix\Wire::asArray($wire['custom_fields_add'])) : null,
+            custom_fields_remove: array_key_exists('custom_fields_remove', $wire) && $wire['custom_fields_remove'] !== null ? \Epostix\Generated\CustomFieldMembership::fromWire(\Epostix\Wire::asArray($wire['custom_fields_remove'])) : null,
             name: array_key_exists('name', $wire) && $wire['name'] !== null ? \Epostix\Wire::asString($wire['name']) : null,
+            remove_tag_ids: array_key_exists('remove_tag_ids', $wire) && $wire['remove_tag_ids'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['remove_tag_ids'])) : null,
             tag_ids: array_key_exists('tag_ids', $wire) && $wire['tag_ids'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['tag_ids'])) : null,
         );
     }

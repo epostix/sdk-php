@@ -33,9 +33,13 @@ final class TransportTest extends TestCase
         'createBroadcast',
         'createSuppression',
         'bulkCreateSuppressions',
+        'createContactExport',
+        'createContactRestore',
+        'createFieldJob',
+        'resendEmail',
     ];
 
-    public function testExactlySevenOperationsAreDeduplicatedByTheServer(): void
+    public function testOnlyTheListedOperationsAreDeduplicatedByTheServer(): void
     {
         $idempotent = [];
 

@@ -19,7 +19,9 @@ final class Client
     public readonly Generated\Resource\ApiKeysResource $apiKeys;
     public readonly AttachmentsResource $attachments;
     public readonly Generated\Resource\BroadcastsResource $broadcasts;
-    public readonly Generated\Resource\ContactsResource $contacts;
+    public readonly Generated\Resource\ContactEventsResource $contactEvents;
+    public readonly ContactsResource $contacts;
+    public readonly Generated\Resource\CustomFieldsResource $customFields;
     public readonly Generated\Resource\DomainsResource $domains;
     public readonly Generated\Resource\EmailsResource $emails;
     public readonly Generated\Resource\EventsResource $events;
@@ -65,7 +67,9 @@ final class Client
         $this->apiKeys = new Generated\Resource\ApiKeysResource($this->transportInstance);
         $this->attachments = new AttachmentsResource($this->transportInstance);
         $this->broadcasts = new Generated\Resource\BroadcastsResource($this->transportInstance);
-        $this->contacts = new Generated\Resource\ContactsResource($this->transportInstance);
+        $this->contactEvents = new Generated\Resource\ContactEventsResource($this->transportInstance);
+        $this->contacts = new ContactsResource($this->transportInstance);
+        $this->customFields = new Generated\Resource\CustomFieldsResource($this->transportInstance);
         $this->domains = new Generated\Resource\DomainsResource($this->transportInstance);
         $this->emails = new Generated\Resource\EmailsResource($this->transportInstance);
         $this->events = new Generated\Resource\EventsResource($this->transportInstance);

@@ -20,11 +20,18 @@ final class APIErrorType
     public const API_KEY_IP_RESTRICTED = 'api_key_ip_restricted';
     public const DOMAIN_SCOPE_RESTRICTED = 'domain_scope_restricted';
     public const WORKSPACE_SUSPENDED = 'workspace_suspended';
+    public const WORKSPACE_INACTIVE = 'workspace_inactive';
     public const TEST_MODE_RESTRICTED = 'test_mode_restricted';
     public const DOMAIN_NOT_FOUND = 'domain_not_found';
     public const DOMAIN_NOT_VERIFIED = 'domain_not_verified';
+    public const DOMAIN_REVIEW_PENDING = 'domain_review_pending';
+    public const DOMAIN_REVIEW_REJECTED = 'domain_review_rejected';
     public const INVALID_FROM_ADDRESS = 'invalid_from_address';
     public const DUPLICATE_DETECTED = 'duplicate_detected';
+    public const CONTACT_ERASED = 'contact_erased';
+    public const CONTACT_ARCHIVED = 'contact_archived';
+    public const CONTACT_NOT_FOUND = 'contact_not_found';
+    public const CONSENT_REQUIRED = 'consent_required';
     public const INVALID_SCHEDULE = 'invalid_schedule';
     public const EMAIL_NOT_CANCELLABLE = 'email_not_cancellable';
     public const BATCH_TOO_LARGE = 'batch_too_large';
@@ -39,9 +46,26 @@ final class APIErrorType
     public const MONTHLY_QUOTA_EXCEEDED = 'monthly_quota_exceeded';
     public const IDEMPOTENCY_CONFLICT = 'idempotency_conflict';
     public const IDEMPOTENCY_IN_PROGRESS = 'idempotency_in_progress';
+    public const PREVIOUSLY_ACCEPTED_RESULT_EXPIRED = 'previously_accepted_result_expired';
+    public const TRANSACTIONAL_SEND_REFUSED = 'transactional_send_refused';
     public const API_KEY_IN_USE = 'api_key_in_use';
     public const WEBHOOK_LIMIT_REACHED = 'webhook_limit_reached';
     public const WEBHOOK_URL_NOT_ALLOWED = 'webhook_url_not_allowed';
+    public const CUSTOM_FIELD_CALCULATING = 'custom_field_calculating';
+    public const CUSTOM_FIELD_LIMIT_REACHED = 'custom_field_limit_reached';
+    public const CUSTOM_FIELD_STATE_CONFLICT = 'custom_field_state_conflict';
+    public const CONTACT_EVENT_LIMIT_REACHED = 'contact_event_limit_reached';
+    public const CONTACT_EVENT_STATE_CONFLICT = 'contact_event_state_conflict';
+    public const FIELD_JOB_STATE_CONFLICT = 'field_job_state_conflict';
+    public const EXPORT_NOT_READY = 'export_not_ready';
+    public const EXPORT_EXPIRED = 'export_expired';
+    public const EXPORT_ACCESS_REVOKED = 'export_access_revoked';
+    public const RESTORE_PACKAGE_INVALID = 'restore_package_invalid';
+    public const RESTORE_MAPPING_CONFLICT = 'restore_mapping_conflict';
+    public const PREDICATE_BROKEN = 'predicate_broken';
+    public const DEPENDENCY_CONFLICT = 'dependency_conflict';
+    public const PRECONDITION_FAILED = 'precondition_failed';
+    public const PRECONDITION_REQUIRED = 'precondition_required';
     public const INTERNAL_ERROR = 'internal_error';
     public const SERVICE_UNAVAILABLE = 'service_unavailable';
 
@@ -58,11 +82,18 @@ final class APIErrorType
         'api_key_ip_restricted',
         'domain_scope_restricted',
         'workspace_suspended',
+        'workspace_inactive',
         'test_mode_restricted',
         'domain_not_found',
         'domain_not_verified',
+        'domain_review_pending',
+        'domain_review_rejected',
         'invalid_from_address',
         'duplicate_detected',
+        'contact_erased',
+        'contact_archived',
+        'contact_not_found',
+        'consent_required',
         'invalid_schedule',
         'email_not_cancellable',
         'batch_too_large',
@@ -77,9 +108,26 @@ final class APIErrorType
         'monthly_quota_exceeded',
         'idempotency_conflict',
         'idempotency_in_progress',
+        'previously_accepted_result_expired',
+        'transactional_send_refused',
         'api_key_in_use',
         'webhook_limit_reached',
         'webhook_url_not_allowed',
+        'custom_field_calculating',
+        'custom_field_limit_reached',
+        'custom_field_state_conflict',
+        'contact_event_limit_reached',
+        'contact_event_state_conflict',
+        'field_job_state_conflict',
+        'export_not_ready',
+        'export_expired',
+        'export_access_revoked',
+        'restore_package_invalid',
+        'restore_mapping_conflict',
+        'predicate_broken',
+        'dependency_conflict',
+        'precondition_failed',
+        'precondition_required',
         'internal_error',
         'service_unavailable',
     ];

@@ -18,8 +18,14 @@ final readonly class Contact
         public array $tags,
         public \DateTimeImmutable $updated_at,
         public ?int $campaigns_received_count = null,
+        public ?\Epostix\Generated\CustomFieldSources $custom_field_sources = null,
+        public ?\Epostix\Generated\CustomFieldValues $custom_fields = null,
         public ?\Epostix\Optional $last_activity_at = null,
         public ?string $name = null,
+        public ?\Epostix\Optional $status_changed_at = null,
+        public ?\Epostix\Optional $status_reason = null,
+        public ?\Epostix\Optional $status_source = null,
+        public ?array $suppressions = null,
         public array $unknownFields = [],
         public ?\Epostix\ResponseMetadata $responseMetadata = null,
     ) {}
@@ -40,12 +46,36 @@ final readonly class Contact
             $wire['campaigns_received_count'] = $this->campaigns_received_count;
         }
 
+        if ($this->custom_field_sources !== null) {
+            $wire['custom_field_sources'] = \Epostix\Wire::object($this->custom_field_sources->toWire());
+        }
+
+        if ($this->custom_fields !== null) {
+            $wire['custom_fields'] = \Epostix\Wire::object($this->custom_fields->toWire());
+        }
+
         if ($this->last_activity_at !== null) {
             $wire['last_activity_at'] = $this->last_activity_at->isNull() ? null : \Epostix\Wire::encodeDateTime($this->last_activity_at->value());
         }
 
         if ($this->name !== null) {
             $wire['name'] = $this->name;
+        }
+
+        if ($this->status_changed_at !== null) {
+            $wire['status_changed_at'] = $this->status_changed_at->isNull() ? null : \Epostix\Wire::encodeDateTime($this->status_changed_at->value());
+        }
+
+        if ($this->status_reason !== null) {
+            $wire['status_reason'] = $this->status_reason->isNull() ? null : $this->status_reason->value();
+        }
+
+        if ($this->status_source !== null) {
+            $wire['status_source'] = $this->status_source->isNull() ? null : \Epostix\Wire::object($this->status_source->value()->toWire());
+        }
+
+        if ($this->suppressions !== null) {
+            $wire['suppressions'] = array_map(static fn ($item) => \Epostix\Wire::object($item->toWire()), array_values($this->suppressions));
         }
 
         return $wire;
@@ -63,8 +93,14 @@ final readonly class Contact
             'tags',
             'updated_at',
             'campaigns_received_count',
+            'custom_field_sources',
+            'custom_fields',
             'last_activity_at',
             'name',
+            'status_changed_at',
+            'status_reason',
+            'status_source',
+            'suppressions',
         ];
         $unknown = [];
 
@@ -84,8 +120,14 @@ final readonly class Contact
             tags: array_map(static fn ($item) => \Epostix\Generated\Tag::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asList(($wire['tags'] ?? []))),
             updated_at: \Epostix\Wire::decodeDateTime(($wire['updated_at'] ?? '')),
             campaigns_received_count: array_key_exists('campaigns_received_count', $wire) && $wire['campaigns_received_count'] !== null ? \Epostix\Wire::asInt($wire['campaigns_received_count']) : null,
+            custom_field_sources: array_key_exists('custom_field_sources', $wire) && $wire['custom_field_sources'] !== null ? \Epostix\Generated\CustomFieldSources::fromWire(\Epostix\Wire::asArray($wire['custom_field_sources'])) : null,
+            custom_fields: array_key_exists('custom_fields', $wire) && $wire['custom_fields'] !== null ? \Epostix\Generated\CustomFieldValues::fromWire(\Epostix\Wire::asArray($wire['custom_fields'])) : null,
             last_activity_at: array_key_exists('last_activity_at', $wire) ? ($wire['last_activity_at'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::decodeDateTime($wire['last_activity_at']))) : null,
             name: array_key_exists('name', $wire) && $wire['name'] !== null ? \Epostix\Wire::asString($wire['name']) : null,
+            status_changed_at: array_key_exists('status_changed_at', $wire) ? ($wire['status_changed_at'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::decodeDateTime($wire['status_changed_at']))) : null,
+            status_reason: array_key_exists('status_reason', $wire) ? ($wire['status_reason'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::asString($wire['status_reason']))) : null,
+            status_source: array_key_exists('status_source', $wire) ? ($wire['status_source'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Generated\ContactStatusSourceObject::fromWire(\Epostix\Wire::asArray($wire['status_source'])))) : null,
+            suppressions: array_key_exists('suppressions', $wire) && $wire['suppressions'] !== null ? array_map(static fn ($item) => \Epostix\Generated\SuppressionRecord::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asList($wire['suppressions'])) : null,
             unknownFields: $unknown,
             responseMetadata: $responseMetadata,
         );

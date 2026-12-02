@@ -15,6 +15,7 @@ final readonly class APIError
         public string $type,
         public ?array $details = null,
         public ?string $doc_url = null,
+        public ?bool $retryable = null,
         public array $unknownFields = [],
         public ?\Epostix\ResponseMetadata $responseMetadata = null,
     ) {}
@@ -35,6 +36,10 @@ final readonly class APIError
             $wire['doc_url'] = $this->doc_url;
         }
 
+        if ($this->retryable !== null) {
+            $wire['retryable'] = $this->retryable;
+        }
+
         return $wire;
     }
 
@@ -47,6 +52,7 @@ final readonly class APIError
             'type',
             'details',
             'doc_url',
+            'retryable',
         ];
         $unknown = [];
 
@@ -63,6 +69,7 @@ final readonly class APIError
             type: \Epostix\Wire::asString(($wire['type'] ?? '')),
             details: array_key_exists('details', $wire) && $wire['details'] !== null ? array_map(static fn ($item) => \Epostix\Generated\APIErrorDetail::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asList($wire['details'])) : null,
             doc_url: array_key_exists('doc_url', $wire) && $wire['doc_url'] !== null ? \Epostix\Wire::asString($wire['doc_url']) : null,
+            retryable: array_key_exists('retryable', $wire) && $wire['retryable'] !== null ? \Epostix\Wire::asBool($wire['retryable']) : null,
             unknownFields: $unknown,
             responseMetadata: $responseMetadata,
         );

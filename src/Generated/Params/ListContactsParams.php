@@ -18,6 +18,7 @@ final readonly class ListContactsParams
         public ?string $tag_id = null,
         public ?\DateTimeImmutable $created_after = null,
         public ?\DateTimeImmutable $created_before = null,
+        public ?array $custom_fields = null,
     ) {}
 
     public function toQuery(): array
@@ -58,6 +59,10 @@ final readonly class ListContactsParams
 
         if ($this->created_before !== null) {
             $query['created_before'] = \Epostix\Wire::encodeDateTime($this->created_before);
+        }
+
+        if ($this->custom_fields !== null) {
+            $query['custom_fields'] = array_values($this->custom_fields);
         }
 
         return $query;

@@ -10,10 +10,17 @@ final class PermissionScope
 {
     public const SENDING = 'sending';
     public const EMAILS_READ = 'emails:read';
+    public const DOMAINS_READ = 'domains:read';
     public const DOMAINS_MANAGE = 'domains:manage';
+    public const CONTACTS_READ = 'contacts:read';
     public const CONTACTS_MANAGE = 'contacts:manage';
+    public const CONTACTS_EXPORT = 'contacts:export';
+    public const CUSTOM_FIELDS_READ = 'custom-fields:read';
+    public const CUSTOM_FIELDS_MANAGE = 'custom-fields:manage';
+    public const WEBHOOKS_READ = 'webhooks:read';
     public const WEBHOOKS_MANAGE = 'webhooks:manage';
     public const ANALYTICS_READ = 'analytics:read';
+    public const API_KEYS_READ = 'api-keys:read';
     public const API_KEYS_MANAGE = 'api-keys:manage';
     public const SUPPRESSIONS_READ = 'suppressions:read';
     public const SUPPRESSIONS_MANAGE = 'suppressions:manage';
@@ -24,15 +31,24 @@ final class PermissionScope
     public const BROADCASTS_READ = 'broadcasts:read';
     public const BROADCASTS_MANAGE = 'broadcasts:manage';
     public const BROADCASTS_SEND = 'broadcasts:send';
+    public const CONTACT_EVENTS_WRITE = 'contact-events:write';
+    public const CONTACT_EVENTS_MANAGE_SCHEMA = 'contact-events:manage-schema';
     public const ALL = '*';
 
     public const VALUES = [
         'sending',
         'emails:read',
+        'domains:read',
         'domains:manage',
+        'contacts:read',
         'contacts:manage',
+        'contacts:export',
+        'custom-fields:read',
+        'custom-fields:manage',
+        'webhooks:read',
         'webhooks:manage',
         'analytics:read',
+        'api-keys:read',
         'api-keys:manage',
         'suppressions:read',
         'suppressions:manage',
@@ -43,6 +59,8 @@ final class PermissionScope
         'broadcasts:read',
         'broadcasts:manage',
         'broadcasts:send',
+        'contact-events:write',
+        'contact-events:manage-schema',
         '*',
     ];
 

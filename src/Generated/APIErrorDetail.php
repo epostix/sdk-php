@@ -12,6 +12,7 @@ final readonly class APIErrorDetail
         public string $code,
         public string $field,
         public string $message,
+        public ?string $constraint = null,
         public array $unknownFields = [],
         public ?\Epostix\ResponseMetadata $responseMetadata = null,
     ) {}
@@ -23,6 +24,10 @@ final readonly class APIErrorDetail
         $wire['code'] = $this->code;
         $wire['field'] = $this->field;
         $wire['message'] = $this->message;
+        if ($this->constraint !== null) {
+            $wire['constraint'] = $this->constraint;
+        }
+
         return $wire;
     }
 
@@ -32,6 +37,7 @@ final readonly class APIErrorDetail
             'code',
             'field',
             'message',
+            'constraint',
         ];
         $unknown = [];
 
@@ -45,6 +51,7 @@ final readonly class APIErrorDetail
             code: \Epostix\Wire::asString(($wire['code'] ?? '')),
             field: \Epostix\Wire::asString(($wire['field'] ?? '')),
             message: \Epostix\Wire::asString(($wire['message'] ?? '')),
+            constraint: array_key_exists('constraint', $wire) && $wire['constraint'] !== null ? \Epostix\Wire::asString($wire['constraint']) : null,
             unknownFields: $unknown,
             responseMetadata: $responseMetadata,
         );
