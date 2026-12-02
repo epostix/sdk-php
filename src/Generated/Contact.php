@@ -18,8 +18,8 @@ final readonly class Contact
         public array $tags,
         public \DateTimeImmutable $updated_at,
         public ?int $campaigns_received_count = null,
-        public ?\Epostix\Generated\CustomFieldSources $custom_field_sources = null,
-        public ?\Epostix\Generated\CustomFieldValues $custom_fields = null,
+        public ?array $custom_field_sources = null,
+        public mixed $custom_fields = null,
         public ?\Epostix\Optional $last_activity_at = null,
         public ?string $name = null,
         public ?\Epostix\Optional $status_changed_at = null,
@@ -47,11 +47,11 @@ final readonly class Contact
         }
 
         if ($this->custom_field_sources !== null) {
-            $wire['custom_field_sources'] = \Epostix\Wire::object($this->custom_field_sources->toWire());
+            $wire['custom_field_sources'] = \Epostix\Wire::map(array_map(static fn ($item) => \Epostix\Wire::object($item->toWire()), $this->custom_field_sources));
         }
 
         if ($this->custom_fields !== null) {
-            $wire['custom_fields'] = \Epostix\Wire::object($this->custom_fields->toWire());
+            $wire['custom_fields'] = $this->custom_fields;
         }
 
         if ($this->last_activity_at !== null) {
@@ -120,8 +120,8 @@ final readonly class Contact
             tags: array_map(static fn ($item) => \Epostix\Generated\Tag::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asList(($wire['tags'] ?? []))),
             updated_at: \Epostix\Wire::decodeDateTime(($wire['updated_at'] ?? '')),
             campaigns_received_count: array_key_exists('campaigns_received_count', $wire) && $wire['campaigns_received_count'] !== null ? \Epostix\Wire::asInt($wire['campaigns_received_count']) : null,
-            custom_field_sources: array_key_exists('custom_field_sources', $wire) && $wire['custom_field_sources'] !== null ? \Epostix\Generated\CustomFieldSources::fromWire(\Epostix\Wire::asArray($wire['custom_field_sources'])) : null,
-            custom_fields: array_key_exists('custom_fields', $wire) && $wire['custom_fields'] !== null ? \Epostix\Generated\CustomFieldValues::fromWire(\Epostix\Wire::asArray($wire['custom_fields'])) : null,
+            custom_field_sources: array_key_exists('custom_field_sources', $wire) && $wire['custom_field_sources'] !== null ? array_map(static fn ($item) => \Epostix\Generated\CustomFieldSource::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asArray($wire['custom_field_sources'])) : null,
+            custom_fields: array_key_exists('custom_fields', $wire) && $wire['custom_fields'] !== null ? $wire['custom_fields'] : null,
             last_activity_at: array_key_exists('last_activity_at', $wire) ? ($wire['last_activity_at'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::decodeDateTime($wire['last_activity_at']))) : null,
             name: array_key_exists('name', $wire) && $wire['name'] !== null ? \Epostix\Wire::asString($wire['name']) : null,
             status_changed_at: array_key_exists('status_changed_at', $wire) ? ($wire['status_changed_at'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::decodeDateTime($wire['status_changed_at']))) : null,

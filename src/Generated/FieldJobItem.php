@@ -10,9 +10,9 @@ final readonly class FieldJobItem
 {
     public function __construct(
         public ?string $contact_id = null,
-        public ?\Epostix\Generated\CustomFieldValues $custom_fields = null,
-        public ?\Epostix\Generated\CustomFieldMembership $custom_fields_add = null,
-        public ?\Epostix\Generated\CustomFieldMembership $custom_fields_remove = null,
+        public mixed $custom_fields = null,
+        public mixed $custom_fields_add = null,
+        public mixed $custom_fields_remove = null,
         public ?string $email = null,
     ) {}
 
@@ -25,15 +25,15 @@ final readonly class FieldJobItem
         }
 
         if ($this->custom_fields !== null) {
-            $wire['custom_fields'] = \Epostix\Wire::object($this->custom_fields->toWire());
+            $wire['custom_fields'] = $this->custom_fields;
         }
 
         if ($this->custom_fields_add !== null) {
-            $wire['custom_fields_add'] = \Epostix\Wire::object($this->custom_fields_add->toWire());
+            $wire['custom_fields_add'] = $this->custom_fields_add;
         }
 
         if ($this->custom_fields_remove !== null) {
-            $wire['custom_fields_remove'] = \Epostix\Wire::object($this->custom_fields_remove->toWire());
+            $wire['custom_fields_remove'] = $this->custom_fields_remove;
         }
 
         if ($this->email !== null) {
@@ -47,9 +47,9 @@ final readonly class FieldJobItem
     {
         return new self(
             contact_id: array_key_exists('contact_id', $wire) && $wire['contact_id'] !== null ? \Epostix\Wire::asString($wire['contact_id']) : null,
-            custom_fields: array_key_exists('custom_fields', $wire) && $wire['custom_fields'] !== null ? \Epostix\Generated\CustomFieldValues::fromWire(\Epostix\Wire::asArray($wire['custom_fields'])) : null,
-            custom_fields_add: array_key_exists('custom_fields_add', $wire) && $wire['custom_fields_add'] !== null ? \Epostix\Generated\CustomFieldMembership::fromWire(\Epostix\Wire::asArray($wire['custom_fields_add'])) : null,
-            custom_fields_remove: array_key_exists('custom_fields_remove', $wire) && $wire['custom_fields_remove'] !== null ? \Epostix\Generated\CustomFieldMembership::fromWire(\Epostix\Wire::asArray($wire['custom_fields_remove'])) : null,
+            custom_fields: array_key_exists('custom_fields', $wire) && $wire['custom_fields'] !== null ? $wire['custom_fields'] : null,
+            custom_fields_add: array_key_exists('custom_fields_add', $wire) && $wire['custom_fields_add'] !== null ? $wire['custom_fields_add'] : null,
+            custom_fields_remove: array_key_exists('custom_fields_remove', $wire) && $wire['custom_fields_remove'] !== null ? $wire['custom_fields_remove'] : null,
             email: array_key_exists('email', $wire) && $wire['email'] !== null ? \Epostix\Wire::asString($wire['email']) : null,
         );
     }

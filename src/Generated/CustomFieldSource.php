@@ -16,6 +16,8 @@ final readonly class CustomFieldSource
         public string $source,
         public string $source_id,
         public bool $stale,
+        public array $unknownFields = [],
+        public ?\Epostix\ResponseMetadata $responseMetadata = null,
     ) {}
 
     public function toWire(): array
@@ -32,8 +34,25 @@ final readonly class CustomFieldSource
         return $wire;
     }
 
-    public static function fromWire(array $wire): self
+    public static function fromWire(array $wire, ?\Epostix\ResponseMetadata $responseMetadata = null): self
     {
+        $known = [
+            'committed_at',
+            'observed_at',
+            'ownership_version',
+            'revision',
+            'source',
+            'source_id',
+            'stale',
+        ];
+        $unknown = [];
+
+        foreach ($wire as $key => $value) {
+            if (!in_array($key, $known, true)) {
+                $unknown[$key] = $value;
+            }
+        }
+
         return new self(
             committed_at: \Epostix\Wire::decodeDateTime(($wire['committed_at'] ?? '')),
             observed_at: \Epostix\Wire::decodeDateTime(($wire['observed_at'] ?? '')),
@@ -42,6 +61,8 @@ final readonly class CustomFieldSource
             source: \Epostix\Wire::asString(($wire['source'] ?? '')),
             source_id: \Epostix\Wire::asString(($wire['source_id'] ?? '')),
             stale: \Epostix\Wire::asBool(($wire['stale'] ?? false)),
+            unknownFields: $unknown,
+            responseMetadata: $responseMetadata,
         );
     }
 }
