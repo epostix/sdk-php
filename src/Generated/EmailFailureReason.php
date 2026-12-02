@@ -18,6 +18,7 @@ final class EmailFailureReason
     public const SENDING_RESTRICTED = 'sending_restricted';
     public const PLATFORM_ERROR = 'platform_error';
     public const NOT_DELIVERED = 'not_delivered';
+    public const CONTACT_LIMIT_EXCEEDED = 'contact_limit_exceeded';
 
     public const VALUES = [
         'suppressed',
@@ -30,6 +31,7 @@ final class EmailFailureReason
         'sending_restricted',
         'platform_error',
         'not_delivered',
+        'contact_limit_exceeded',
     ];
 
     public static function isKnown(string $value): bool

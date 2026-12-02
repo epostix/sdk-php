@@ -8,6 +8,7 @@ use Epostix\AttachmentLimits;
 use Epostix\EpostixAttachmentTooLargeError;
 use Epostix\Generated\Operations;
 use Epostix\Generated\Resource\AttachmentsResource as GeneratedAttachments;
+use Epostix\Generated\Resource\ContactsResource as GeneratedContacts;
 use Epostix\Generated\Resource\InboundResource as GeneratedInbound;
 use Epostix\Tests\Support\ClientBuilder;
 use Epostix\Tests\Support\StubHttpClient;
@@ -20,12 +21,14 @@ final class OverrideTest extends TestCase
     {
         self::assertFalse(method_exists(GeneratedAttachments::class, 'uploadAttachment'));
         self::assertFalse(method_exists(GeneratedInbound::class, 'getInboundEmailRaw'));
+        self::assertFalse(method_exists(GeneratedContacts::class, 'downloadContactExport'));
     }
 
     public function testTheOverriddenOperationsKeepTheirSpecEntry(): void
     {
         self::assertSame('uploadAttachment', Operations::get('uploadAttachment')->id);
         self::assertTrue(Operations::get('getInboundEmailRaw')->binary);
+        self::assertTrue(Operations::get('downloadContactExport')->binary);
     }
 
     public function testTheHandWrittenUploadEncodesTheContents(): void
@@ -43,14 +46,16 @@ final class OverrideTest extends TestCase
         self::assertSame('application/pdf', $sent['content_type']);
     }
 
-    public function testBothOverriddenOperationsAreReachableFromTheClient(): void
+    public function testEveryOverriddenOperationIsReachableFromTheClient(): void
     {
         $client = ClientBuilder::with(new StubHttpClient([StubHttpClient::json(200, [])]));
 
         self::assertTrue(method_exists($client->attachments, 'uploadAttachment'));
         self::assertTrue(method_exists($client->inbound, 'getInboundEmailRaw'));
+        self::assertTrue(method_exists($client->contacts, 'downloadContactExport'));
         self::assertInstanceOf(\Epostix\AttachmentsResource::class, $client->attachments);
         self::assertInstanceOf(\Epostix\InboundResource::class, $client->inbound);
+        self::assertInstanceOf(\Epostix\ContactsResource::class, $client->contacts);
     }
 
     public function testEveryOperationInTheSpecIsReachableFromTheClient(): void
@@ -62,7 +67,8 @@ final class OverrideTest extends TestCase
         $reachable = [];
         $queue = [
             $client->analytics, $client->apiKeys, $client->attachments, $client->broadcasts,
-            $client->contacts, $client->domains, $client->emails, $client->events,
+            $client->contactEvents, $client->contacts, $client->customFields, $client->domains,
+            $client->emails, $client->events,
             $client->inbound, $client->suppressions, $client->tags, $client->templates,
             $client->templates->versions, $client->webhooks, $client->webhooks->logs,
         ];
@@ -82,7 +88,7 @@ final class OverrideTest extends TestCase
         }
 
         self::assertSame([], $missing);
-        self::assertCount(79, Operations::all());
+        self::assertCount(138, Operations::all());
         self::assertNotSame([], $resources);
     }
 
@@ -112,5 +118,19 @@ final class OverrideTest extends TestCase
 
         self::assertSame('message/rfc822', $raw->contentType);
         self::assertSame('From: a@b.c', $raw->contents(1024));
+    }
+
+    public function testTheExportFileStreamsFromItsOwnPath(): void
+    {
+        $http = new StubHttpClient([
+            new Response(200, ['Content-Type' => 'application/octet-stream'], "email\na@example.com\n"),
+        ]);
+        $client = ClientBuilder::with($http);
+
+        $export = $client->contacts->downloadContactExport('exp_1');
+
+        self::assertStringEndsWith('/contacts/exports/exp_1/file', $http->requests[0]->getUri()->getPath());
+        self::assertSame('application/octet-stream', $export->contentType);
+        self::assertSame("email\na@example.com\n", $export->contents(1024));
     }
 }

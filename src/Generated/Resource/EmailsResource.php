@@ -104,12 +104,13 @@ class EmailsResource
         );
     }
 
-    public function resendEmail(string $email_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\Email
+    public function resendEmail(string $email_id, ?string $idempotencyKey = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\Email
     {
         $result = $this->transport->execute(
             \Epostix\Generated\Operations::get('resendEmail'),
             new \Epostix\ExecuteInput(
                 path: [$email_id],
+                idempotencyKey: $idempotencyKey,
             ),
             $options,
         );

@@ -38,6 +38,46 @@ class ContactsResource
         return \Epostix\Generated\BulkContactCreateResponse::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
     }
 
+    public function cancelFieldJob(string $job_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\FieldJob
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('cancelFieldJob'),
+            new \Epostix\ExecuteInput(
+                path: [$job_id],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\FieldJob::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function confirmContactRestore(string $restore_id, \Epostix\Generated\ContactRestoreConfirm $body, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\ContactRestore
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('confirmContactRestore'),
+            new \Epostix\ExecuteInput(
+                path: [$restore_id],
+                body: $body->toWire(),
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\ContactRestore::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function confirmFieldJob(string $job_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\FieldJob
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('confirmFieldJob'),
+            new \Epostix\ExecuteInput(
+                path: [$job_id],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\FieldJob::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
     public function createContact(\Epostix\Generated\ContactCreate $body, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\Contact
     {
         $result = $this->transport->execute(
@@ -49,6 +89,62 @@ class ContactsResource
         );
 
         return \Epostix\Generated\Contact::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function createContactExport(\Epostix\Generated\ContactExportCreate $body, ?string $idempotencyKey = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\ContactExport
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('createContactExport'),
+            new \Epostix\ExecuteInput(
+                body: $body->toWire(),
+                idempotencyKey: $idempotencyKey,
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\ContactExport::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function createContactRestore(\Epostix\Generated\CreateContactRestoreBodyObject $body, ?string $idempotencyKey = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\ContactRestore
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('createContactRestore'),
+            new \Epostix\ExecuteInput(
+                body: $body->toWire(),
+                idempotencyKey: $idempotencyKey,
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\ContactRestore::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function createFieldJob(\Epostix\Generated\FieldJobCreate $body, ?string $idempotencyKey = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\FieldJob
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('createFieldJob'),
+            new \Epostix\ExecuteInput(
+                body: $body->toWire(),
+                idempotencyKey: $idempotencyKey,
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\FieldJob::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function createPreferenceLink(string $contact_id, \Epostix\Generated\CreatePreferenceLinkBodyObject $body, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\PreferenceLink
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('createPreferenceLink'),
+            new \Epostix\ExecuteInput(
+                path: [$contact_id],
+                body: $body->toWire(),
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\PreferenceLink::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
     }
 
     public function deleteContact(string $contact_id, ?\Epostix\RequestOptions $options = null): \Epostix\ResponseMetadata
@@ -77,6 +173,86 @@ class ContactsResource
         return \Epostix\Generated\Contact::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
     }
 
+    public function getContactExport(string $export_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\ContactExport
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('getContactExport'),
+            new \Epostix\ExecuteInput(
+                path: [$export_id],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\ContactExport::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function getContactRestore(string $restore_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\ContactRestore
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('getContactRestore'),
+            new \Epostix\ExecuteInput(
+                path: [$restore_id],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\ContactRestore::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function getFieldJob(string $job_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\FieldJob
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('getFieldJob'),
+            new \Epostix\ExecuteInput(
+                path: [$job_id],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\FieldJob::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function listContactCustomFieldHistory(string $contact_id, ?\Epostix\Generated\Params\ListContactCustomFieldHistoryParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\CustomFieldHistory
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('listContactCustomFieldHistory'),
+            new \Epostix\ExecuteInput(
+                path: [$contact_id],
+                query: $params?->toQuery() ?? [],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\CustomFieldHistory::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function listContactCustomFieldHistoryPaginator(string $contact_id, ?\Epostix\Generated\Params\ListContactCustomFieldHistoryParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Pagination\Paginator
+    {
+        return new \Epostix\Pagination\Paginator(
+            $this->transport,
+            \Epostix\Generated\Operations::get('listContactCustomFieldHistory'),
+            [$contact_id],
+            $params?->toQuery() ?? [],
+            'starting_after',
+            static fn (array $item): \Epostix\Generated\CustomFieldRevision => \Epostix\Generated\CustomFieldRevision::fromWire($item),
+            $options,
+        );
+    }
+
+    public function listContactRestoreResults(string $restore_id, ?\Epostix\Generated\Params\ListContactRestoreResultsParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\FieldJobResultList
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('listContactRestoreResults'),
+            new \Epostix\ExecuteInput(
+                path: [$restore_id],
+                query: $params?->toQuery() ?? [],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\FieldJobResultList::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
     public function listContacts(?\Epostix\Generated\Params\ListContactsParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\ContactListResponse
     {
         $result = $this->transport->execute(
@@ -103,6 +279,20 @@ class ContactsResource
         );
     }
 
+    public function listFieldJobResults(string $job_id, ?\Epostix\Generated\Params\ListFieldJobResultsParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\FieldJobResultList
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('listFieldJobResults'),
+            new \Epostix\ExecuteInput(
+                path: [$job_id],
+                query: $params?->toQuery() ?? [],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\FieldJobResultList::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
     public function removeContactTag(string $contact_id, string $tag_id, ?\Epostix\RequestOptions $options = null): \Epostix\ResponseMetadata
     {
         $result = $this->transport->execute(
@@ -114,6 +304,59 @@ class ContactsResource
         );
 
         return $result->metadata;
+    }
+
+    public function retryFieldJob(string $job_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\FieldJob
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('retryFieldJob'),
+            new \Epostix\ExecuteInput(
+                path: [$job_id],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\FieldJob::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function reviseContactRestore(string $restore_id, \Epostix\Generated\ContactRestorePlan $body, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\ContactRestore
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('reviseContactRestore'),
+            new \Epostix\ExecuteInput(
+                path: [$restore_id],
+                body: $body->toWire(),
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\ContactRestore::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function searchContacts(\Epostix\Generated\ContactSearchRequest $body, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\ContactListResponse
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('searchContacts'),
+            new \Epostix\ExecuteInput(
+                body: $body->toWire(),
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\ContactListResponse::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
+    public function undoFieldOperation(string $operation_id, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\FieldJob
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('undoFieldOperation'),
+            new \Epostix\ExecuteInput(
+                path: [$operation_id],
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\FieldJob::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
     }
 
     public function unsubscribeContact(string $contact_id, \Epostix\Generated\UnsubscribeContactBodyObject $body, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\Contact
@@ -130,13 +373,14 @@ class ContactsResource
         return \Epostix\Generated\Contact::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
     }
 
-    public function updateContact(string $contact_id, \Epostix\Generated\ContactUpdate $body, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\Contact
+    public function updateContact(string $contact_id, \Epostix\Generated\ContactUpdate $body, ?\Epostix\Generated\Params\UpdateContactParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\Contact
     {
         $result = $this->transport->execute(
             \Epostix\Generated\Operations::get('updateContact'),
             new \Epostix\ExecuteInput(
                 path: [$contact_id],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -144,13 +388,14 @@ class ContactsResource
         return \Epostix\Generated\Contact::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
     }
 
-    public function upsertContact(string $email, \Epostix\Generated\ContactUpsert $body, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\Contact
+    public function upsertContact(string $email, \Epostix\Generated\ContactUpsert $body, ?\Epostix\Generated\Params\UpsertContactParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\Contact
     {
         $result = $this->transport->execute(
             \Epostix\Generated\Operations::get('upsertContact'),
             new \Epostix\ExecuteInput(
                 path: [$email],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );

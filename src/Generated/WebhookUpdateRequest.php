@@ -10,6 +10,7 @@ final readonly class WebhookUpdateRequest
 {
     public function __construct(
         public ?bool $active = null,
+        public ?array $custom_field_ids = null,
         public ?string $description = null,
         public ?array $domain_ids = null,
         public ?array $events = null,
@@ -22,6 +23,10 @@ final readonly class WebhookUpdateRequest
 
         if ($this->active !== null) {
             $wire['active'] = $this->active;
+        }
+
+        if ($this->custom_field_ids !== null) {
+            $wire['custom_field_ids'] = array_values($this->custom_field_ids);
         }
 
         if ($this->description !== null) {
@@ -47,6 +52,7 @@ final readonly class WebhookUpdateRequest
     {
         return new self(
             active: array_key_exists('active', $wire) && $wire['active'] !== null ? \Epostix\Wire::asBool($wire['active']) : null,
+            custom_field_ids: array_key_exists('custom_field_ids', $wire) && $wire['custom_field_ids'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['custom_field_ids'])) : null,
             description: array_key_exists('description', $wire) && $wire['description'] !== null ? \Epostix\Wire::asString($wire['description']) : null,
             domain_ids: array_key_exists('domain_ids', $wire) && $wire['domain_ids'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['domain_ids'])) : null,
             events: array_key_exists('events', $wire) && $wire['events'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['events'])) : null,

@@ -79,7 +79,7 @@ final class Transport
                 break;
             }
 
-            $request = $this->buildRequest($spec, $url, $body, $idempotencyKey, $options);
+            $request = $this->buildRequest($spec, $url, $body, $idempotencyKey, $input->headers, $options);
             $bodyIsReplayable = $body === null || $request->getBody()->isSeekable();
 
             $response = null;
@@ -201,7 +201,7 @@ final class Transport
             . $this->buildQuery($input->query);
 
         $body = $input->body === null ? null : Wire::encodeBody($input->body);
-        $request = $this->buildRequest($spec, $url, $body, $input->idempotencyKey, $options);
+        $request = $this->buildRequest($spec, $url, $body, $input->idempotencyKey, $input->headers, $options);
 
         try {
             $response = $this->httpClient->sendRequest($request);
@@ -230,6 +230,7 @@ final class Transport
         string $url,
         ?string $body,
         ?string $idempotencyKey,
+        array $headers,
         ?RequestOptions $options,
     ): RequestInterface {
         $request = $this->requestFactory->createRequest($spec->method, $url)
@@ -238,6 +239,10 @@ final class Transport
             ->withHeader('User-Agent', $this->userAgent);
 
         foreach ($this->defaultHeaders as $name => $value) {
+            $request = $request->withHeader((string) $name, (string) $value);
+        }
+
+        foreach ($headers as $name => $value) {
             $request = $request->withHeader((string) $name, (string) $value);
         }
 

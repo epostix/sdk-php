@@ -14,6 +14,7 @@ final readonly class ListEventsParams
         public ?string $ending_before = null,
         public ?string $event_type = null,
         public ?string $email_id = null,
+        public ?string $send_id = null,
         public ?string $domain_id = null,
         public ?string $to = null,
         public ?string $from = null,
@@ -44,6 +45,10 @@ final readonly class ListEventsParams
 
         if ($this->email_id !== null) {
             $query['email_id'] = $this->email_id;
+        }
+
+        if ($this->send_id !== null) {
+            $query['send_id'] = $this->send_id;
         }
 
         if ($this->domain_id !== null) {

@@ -14,6 +14,7 @@ final readonly class Webhook
         public array $events,
         public string $id,
         public string $url,
+        public ?array $custom_field_ids = null,
         public ?string $description = null,
         public ?\Epostix\Optional $disabled_at = null,
         public ?\Epostix\Optional $disabled_reason = null,
@@ -33,6 +34,10 @@ final readonly class Webhook
         $wire['events'] = array_values($this->events);
         $wire['id'] = $this->id;
         $wire['url'] = $this->url;
+        if ($this->custom_field_ids !== null) {
+            $wire['custom_field_ids'] = array_values($this->custom_field_ids);
+        }
+
         if ($this->description !== null) {
             $wire['description'] = $this->description;
         }
@@ -68,6 +73,7 @@ final readonly class Webhook
             'events',
             'id',
             'url',
+            'custom_field_ids',
             'description',
             'disabled_at',
             'disabled_reason',
@@ -89,6 +95,7 @@ final readonly class Webhook
             events: array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList(($wire['events'] ?? []))),
             id: \Epostix\Wire::asString(($wire['id'] ?? '')),
             url: \Epostix\Wire::asString(($wire['url'] ?? '')),
+            custom_field_ids: array_key_exists('custom_field_ids', $wire) && $wire['custom_field_ids'] !== null ? array_map(static fn ($item) => \Epostix\Wire::asString($item), \Epostix\Wire::asList($wire['custom_field_ids'])) : null,
             description: array_key_exists('description', $wire) && $wire['description'] !== null ? \Epostix\Wire::asString($wire['description']) : null,
             disabled_at: array_key_exists('disabled_at', $wire) ? ($wire['disabled_at'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::decodeDateTime($wire['disabled_at']))) : null,
             disabled_reason: array_key_exists('disabled_reason', $wire) ? ($wire['disabled_reason'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::asString($wire['disabled_reason']))) : null,

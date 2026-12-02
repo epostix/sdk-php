@@ -78,6 +78,18 @@ class ApiKeysResource
         );
     }
 
+    public function getIntegrationContext(?\Epostix\RequestOptions $options = null): \Epostix\Generated\IntegrationContext
+    {
+        $result = $this->transport->execute(
+            \Epostix\Generated\Operations::get('getIntegrationContext'),
+            new \Epostix\ExecuteInput(
+            ),
+            $options,
+        );
+
+        return \Epostix\Generated\IntegrationContext::fromWire(\Epostix\Wire::asArray($result->body), $result->metadata);
+    }
+
     public function listApiKeys(?\Epostix\Generated\Params\ListApiKeysParams $params = null, ?\Epostix\RequestOptions $options = null): \Epostix\Generated\APIKeyListResponse
     {
         $result = $this->transport->execute(

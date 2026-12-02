@@ -9,8 +9,10 @@ use Epostix\EpostixConfigurationError;
 use Epostix\EpostixOutcomeUnknownError;
 use Epostix\EpostixTransportError;
 use Epostix\ExecuteInput;
+use Epostix\Generated\ContactUpdate;
 use Epostix\Generated\EmailCreate;
 use Epostix\Generated\Operations;
+use Epostix\Generated\Params\UpdateContactParams;
 use Epostix\KeyEnvironment;
 use Epostix\Mailbox;
 use Epostix\RequestOptions;
@@ -33,9 +35,13 @@ final class TransportTest extends TestCase
         'createBroadcast',
         'createSuppression',
         'bulkCreateSuppressions',
+        'createContactExport',
+        'createContactRestore',
+        'createFieldJob',
+        'resendEmail',
     ];
 
-    public function testExactlySevenOperationsAreDeduplicatedByTheServer(): void
+    public function testOnlyTheListedOperationsAreDeduplicatedByTheServer(): void
     {
         $idempotent = [];
 
@@ -343,5 +349,16 @@ final class TransportTest extends TestCase
             to: 'rae@example.com',
             text: 'Confirmed.',
         );
+    }
+
+    public function testIfMatchTravelsAsAHeaderNotAQueryParameter(): void
+    {
+        $http = new StubHttpClient([StubHttpClient::json(200, ['id' => 'con_1', 'email' => 'a@example.com'])]);
+        $client = ClientBuilder::with($http);
+
+        $client->contacts->updateContact('con_1', new ContactUpdate(), new UpdateContactParams(if_match: '"3"'));
+
+        self::assertSame('"3"', $http->requests[0]->getHeaderLine('If-Match'));
+        self::assertSame('', $http->requests[0]->getUri()->getQuery());
     }
 }
