@@ -10,10 +10,10 @@ final readonly class SuppressionRecord
 {
     public function __construct(
         public \DateTimeImmutable $created_at,
-        public \Epostix\Generated\SuppressionRecordOriginObject $origin,
+        public string $origin,
         public string $reason,
         public string $scope,
-        public \Epostix\Generated\SuppressionRecordSourceObject $source,
+        public string $source,
         public \DateTimeImmutable $suppressed_until,
         public bool $temporary,
         public \DateTimeImmutable $updated_at,
@@ -26,10 +26,10 @@ final readonly class SuppressionRecord
         $wire = [];
 
         $wire['created_at'] = \Epostix\Wire::encodeDateTime($this->created_at);
-        $wire['origin'] = \Epostix\Wire::object($this->origin->toWire());
+        $wire['origin'] = $this->origin;
         $wire['reason'] = $this->reason;
         $wire['scope'] = $this->scope;
-        $wire['source'] = \Epostix\Wire::object($this->source->toWire());
+        $wire['source'] = $this->source;
         $wire['suppressed_until'] = \Epostix\Wire::encodeDateTime($this->suppressed_until);
         $wire['temporary'] = $this->temporary;
         $wire['updated_at'] = \Epostix\Wire::encodeDateTime($this->updated_at);
@@ -58,10 +58,10 @@ final readonly class SuppressionRecord
 
         return new self(
             created_at: \Epostix\Wire::decodeDateTime(($wire['created_at'] ?? '')),
-            origin: \Epostix\Generated\SuppressionRecordOriginObject::fromWire(\Epostix\Wire::asArray(($wire['origin'] ?? []))),
+            origin: \Epostix\Wire::asString(($wire['origin'] ?? '')),
             reason: \Epostix\Wire::asString(($wire['reason'] ?? '')),
             scope: \Epostix\Wire::asString(($wire['scope'] ?? '')),
-            source: \Epostix\Generated\SuppressionRecordSourceObject::fromWire(\Epostix\Wire::asArray(($wire['source'] ?? []))),
+            source: \Epostix\Wire::asString(($wire['source'] ?? '')),
             suppressed_until: \Epostix\Wire::decodeDateTime(($wire['suppressed_until'] ?? '')),
             temporary: \Epostix\Wire::asBool(($wire['temporary'] ?? false)),
             updated_at: \Epostix\Wire::decodeDateTime(($wire['updated_at'] ?? '')),

@@ -379,8 +379,8 @@ class ContactsResource
             \Epostix\Generated\Operations::get('updateContact'),
             new \Epostix\ExecuteInput(
                 path: [$contact_id],
-                query: $params?->toQuery() ?? [],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -394,8 +394,8 @@ class ContactsResource
             \Epostix\Generated\Operations::get('upsertContact'),
             new \Epostix\ExecuteInput(
                 path: [$email],
-                query: $params?->toQuery() ?? [],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );

@@ -41,7 +41,7 @@ final readonly class SuppressionDetail
         }
 
         if ($this->origin !== null) {
-            $wire['origin'] = $this->origin->isNull() ? null : \Epostix\Wire::object($this->origin->value()->toWire());
+            $wire['origin'] = $this->origin->isNull() ? null : $this->origin->value();
         }
 
         if ($this->reason !== null) {
@@ -53,7 +53,7 @@ final readonly class SuppressionDetail
         }
 
         if ($this->source !== null) {
-            $wire['source'] = $this->source->isNull() ? null : \Epostix\Wire::object($this->source->value()->toWire());
+            $wire['source'] = $this->source->isNull() ? null : $this->source->value();
         }
 
         if ($this->suppressed_until !== null) {
@@ -101,10 +101,10 @@ final readonly class SuppressionDetail
             suppressions: array_map(static fn ($item) => \Epostix\Generated\SuppressionRecord::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asList(($wire['suppressions'] ?? []))),
             bounce_history: array_key_exists('bounce_history', $wire) && $wire['bounce_history'] !== null ? array_map(static fn ($item) => \Epostix\Generated\BounceHistoryEntry::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asList($wire['bounce_history'])) : null,
             created_at: array_key_exists('created_at', $wire) && $wire['created_at'] !== null ? \Epostix\Wire::decodeDateTime($wire['created_at']) : null,
-            origin: array_key_exists('origin', $wire) ? ($wire['origin'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Generated\SuppressionDetailOriginObject::fromWire(\Epostix\Wire::asArray($wire['origin'])))) : null,
+            origin: array_key_exists('origin', $wire) ? ($wire['origin'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::asString($wire['origin']))) : null,
             reason: array_key_exists('reason', $wire) && $wire['reason'] !== null ? \Epostix\Wire::asString($wire['reason']) : null,
             scope: array_key_exists('scope', $wire) && $wire['scope'] !== null ? \Epostix\Wire::asString($wire['scope']) : null,
-            source: array_key_exists('source', $wire) ? ($wire['source'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Generated\SuppressionDetailSourceObject::fromWire(\Epostix\Wire::asArray($wire['source'])))) : null,
+            source: array_key_exists('source', $wire) ? ($wire['source'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::asString($wire['source']))) : null,
             suppressed_until: array_key_exists('suppressed_until', $wire) ? ($wire['suppressed_until'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::decodeDateTime($wire['suppressed_until']))) : null,
             temporary: array_key_exists('temporary', $wire) && $wire['temporary'] !== null ? \Epostix\Wire::asBool($wire['temporary']) : null,
             updated_at: array_key_exists('updated_at', $wire) && $wire['updated_at'] !== null ? \Epostix\Wire::decodeDateTime($wire['updated_at']) : null,

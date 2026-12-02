@@ -15,7 +15,7 @@ final readonly class ContactStatusChangedEventData
         public string $previous_status,
         public string $reason,
         public int $sequence,
-        public \Epostix\Generated\ContactStatusChangedEventDataSourceObject $source,
+        public string $source,
         public string $status,
     ) {}
 
@@ -29,7 +29,7 @@ final readonly class ContactStatusChangedEventData
         $wire['previous_status'] = $this->previous_status;
         $wire['reason'] = $this->reason;
         $wire['sequence'] = $this->sequence;
-        $wire['source'] = \Epostix\Wire::object($this->source->toWire());
+        $wire['source'] = $this->source;
         $wire['status'] = $this->status;
         return $wire;
     }
@@ -43,7 +43,7 @@ final readonly class ContactStatusChangedEventData
             previous_status: \Epostix\Wire::asString(($wire['previous_status'] ?? '')),
             reason: \Epostix\Wire::asString(($wire['reason'] ?? '')),
             sequence: \Epostix\Wire::asInt(($wire['sequence'] ?? 0)),
-            source: \Epostix\Generated\ContactStatusChangedEventDataSourceObject::fromWire(\Epostix\Wire::asArray(($wire['source'] ?? []))),
+            source: \Epostix\Wire::asString(($wire['source'] ?? '')),
             status: \Epostix\Wire::asString(($wire['status'] ?? '')),
         );
     }

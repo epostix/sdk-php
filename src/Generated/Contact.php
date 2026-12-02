@@ -71,7 +71,7 @@ final readonly class Contact
         }
 
         if ($this->status_source !== null) {
-            $wire['status_source'] = $this->status_source->isNull() ? null : \Epostix\Wire::object($this->status_source->value()->toWire());
+            $wire['status_source'] = $this->status_source->isNull() ? null : $this->status_source->value();
         }
 
         if ($this->suppressions !== null) {
@@ -126,7 +126,7 @@ final readonly class Contact
             name: array_key_exists('name', $wire) && $wire['name'] !== null ? \Epostix\Wire::asString($wire['name']) : null,
             status_changed_at: array_key_exists('status_changed_at', $wire) ? ($wire['status_changed_at'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::decodeDateTime($wire['status_changed_at']))) : null,
             status_reason: array_key_exists('status_reason', $wire) ? ($wire['status_reason'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::asString($wire['status_reason']))) : null,
-            status_source: array_key_exists('status_source', $wire) ? ($wire['status_source'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Generated\ContactStatusSourceObject::fromWire(\Epostix\Wire::asArray($wire['status_source'])))) : null,
+            status_source: array_key_exists('status_source', $wire) ? ($wire['status_source'] === null ? \Epostix\Optional::null() : \Epostix\Optional::of(\Epostix\Wire::asString($wire['status_source']))) : null,
             suppressions: array_key_exists('suppressions', $wire) && $wire['suppressions'] !== null ? array_map(static fn ($item) => \Epostix\Generated\SuppressionRecord::fromWire(\Epostix\Wire::asArray($item)), \Epostix\Wire::asList($wire['suppressions'])) : null,
             unknownFields: $unknown,
             responseMetadata: $responseMetadata,

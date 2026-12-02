@@ -9,17 +9,17 @@ namespace Epostix\Generated\Params;
 final readonly class UpdateContactParams
 {
     public function __construct(
-        public ?string $If-Match = null,
+        public ?string $if_match = null,
     ) {}
 
-    public function toQuery(): array
+    public function toHeaders(): array
     {
-        $query = [];
+        $headers = [];
 
-        if ($this->If-Match !== null) {
-            $query['If-Match'] = $this->If-Match;
+        if ($this->if_match !== null) {
+            $headers['If-Match'] = $this->if_match;
         }
 
-        return $query;
+        return $headers;
     }
 }

@@ -18,7 +18,7 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('activateCustomFieldConstraints'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -32,7 +32,7 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('archiveCustomField'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -46,7 +46,7 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('cancelCustomFieldConstraints'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -73,8 +73,8 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('createCustomFieldChild'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -88,8 +88,8 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('createCustomFieldOption'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -208,8 +208,8 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('reorderCustomFieldOptions'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -223,8 +223,8 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('replaceCustomFieldGrants'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -238,7 +238,7 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('restoreCustomField'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -252,7 +252,7 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('retireCustomFieldOption'),
             new \Epostix\ExecuteInput(
                 path: [$field_id, $option_id],
-                query: $params?->toQuery() ?? [],
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -266,8 +266,8 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('updateCustomField'),
             new \Epostix\ExecuteInput(
                 path: [$field_id],
-                query: $params?->toQuery() ?? [],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );
@@ -281,8 +281,8 @@ class CustomFieldsResource
             \Epostix\Generated\Operations::get('updateCustomFieldOption'),
             new \Epostix\ExecuteInput(
                 path: [$field_id, $option_id],
-                query: $params?->toQuery() ?? [],
                 body: $body->toWire(),
+                headers: $params?->toHeaders() ?? [],
             ),
             $options,
         );

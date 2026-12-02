@@ -10,10 +10,10 @@ final readonly class SuppressionEventData
 {
     public function __construct(
         public string $email,
-        public \Epostix\Generated\SuppressionEventDataOriginObject $origin,
+        public string $origin,
         public string $reason,
         public string $scope,
-        public \Epostix\Generated\SuppressionEventDataSourceObject $source,
+        public string $source,
         public bool $temporary,
         public ?\DateTimeImmutable $created_at = null,
         public ?\DateTimeImmutable $suppressed_until = null,
@@ -24,10 +24,10 @@ final readonly class SuppressionEventData
         $wire = [];
 
         $wire['email'] = $this->email;
-        $wire['origin'] = \Epostix\Wire::object($this->origin->toWire());
+        $wire['origin'] = $this->origin;
         $wire['reason'] = $this->reason;
         $wire['scope'] = $this->scope;
-        $wire['source'] = \Epostix\Wire::object($this->source->toWire());
+        $wire['source'] = $this->source;
         $wire['temporary'] = $this->temporary;
         if ($this->created_at !== null) {
             $wire['created_at'] = \Epostix\Wire::encodeDateTime($this->created_at);
@@ -44,10 +44,10 @@ final readonly class SuppressionEventData
     {
         return new self(
             email: \Epostix\Wire::asString(($wire['email'] ?? '')),
-            origin: \Epostix\Generated\SuppressionEventDataOriginObject::fromWire(\Epostix\Wire::asArray(($wire['origin'] ?? []))),
+            origin: \Epostix\Wire::asString(($wire['origin'] ?? '')),
             reason: \Epostix\Wire::asString(($wire['reason'] ?? '')),
             scope: \Epostix\Wire::asString(($wire['scope'] ?? '')),
-            source: \Epostix\Generated\SuppressionEventDataSourceObject::fromWire(\Epostix\Wire::asArray(($wire['source'] ?? []))),
+            source: \Epostix\Wire::asString(($wire['source'] ?? '')),
             temporary: \Epostix\Wire::asBool(($wire['temporary'] ?? false)),
             created_at: array_key_exists('created_at', $wire) && $wire['created_at'] !== null ? \Epostix\Wire::decodeDateTime($wire['created_at']) : null,
             suppressed_until: array_key_exists('suppressed_until', $wire) && $wire['suppressed_until'] !== null ? \Epostix\Wire::decodeDateTime($wire['suppressed_until']) : null,
